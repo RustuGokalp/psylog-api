@@ -9,6 +9,7 @@ public record PageHeroResponse(
         PageKey pageKey,
         String subtitle,
         String title,
+        String jobTitle,
         String description,
         LocalDateTime createdAt,
         LocalDateTime updatedAt

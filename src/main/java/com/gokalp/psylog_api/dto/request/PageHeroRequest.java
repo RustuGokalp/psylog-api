@@ -14,6 +14,10 @@ public class PageHeroRequest {
     @Size(max = 120, message = "Title must be at most 120 characters")
     private String title;
 
+    // Only shown on the home hero
+    @Size(max = 60, message = "Job title must be at most 60 characters")
+    private String jobTitle;
+
     @Size(max = 400, message = "Description must be at most 400 characters")
     private String description;
 
@@ -21,6 +25,8 @@ public class PageHeroRequest {
     public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
+    public String getJobTitle() { return jobTitle; }
+    public void setJobTitle(String jobTitle) { this.jobTitle = jobTitle; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 }

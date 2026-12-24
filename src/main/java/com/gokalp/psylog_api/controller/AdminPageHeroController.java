@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Tag(name = "Admin – Page Heroes", description = "Admin management of page heroes. Requires authentication. The four records are seeded, so there is no create or delete.")
+@Tag(name = "Admin – Page Heroes", description = "Admin management of page heroes. Requires authentication. The five records are seeded, so there is no create or delete.")
 @RestController
 @RequestMapping("/api/admin/page-heroes")
 public class AdminPageHeroController {

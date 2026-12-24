@@ -15,8 +15,9 @@ import java.util.List;
 
 /**
  * Page hero strips (subtitle + title + description) shown at the top of the public pages.
- * The four records are seeded at startup; there is no create or delete — only update.
- * All three fields are plain text, so no HTML sanitization is applied here.
+ * The home hero additionally has a job title line.
+ * The five records are seeded at startup; there is no create or delete — only update.
+ * All fields are plain text, so no HTML sanitization is applied here.
  */
 @Service
 public class PageHeroService {
@@ -50,6 +51,7 @@ public class PageHeroService {
                 .orElseThrow(() -> new ResourceNotFoundException("Page hero not found: " + pageKey));
         pageHero.setSubtitle(request.getSubtitle());
         pageHero.setTitle(request.getTitle());
+        pageHero.setJobTitle(normalizeText(request.getJobTitle()));
         pageHero.setDescription(normalizeText(request.getDescription()));
         PageHero saved = pageHeroRepository.save(pageHero);
         log.info("Page hero updated: [pageKey={}] {}", saved.getPageKey(), saved.getTitle());
@@ -66,6 +68,7 @@ public class PageHeroService {
                 p.getPageKey(),
                 p.getSubtitle(),
                 p.getTitle(),
+                p.getJobTitle(),
                 p.getDescription(),
                 p.getCreatedAt(),
                 p.getUpdatedAt()

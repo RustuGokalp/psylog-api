@@ -9,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-// Verifies the page hero seed: it inserts the four fixed records at startup
+// Verifies the page hero seed: it inserts the five fixed records at startup
 // and never overwrites what the admin has already edited.
 @SpringBootTest
 class PageHeroSeedTest {
@@ -21,12 +21,19 @@ class PageHeroSeedTest {
     private PageHeroRepository pageHeroRepository;
 
     @Test
-    void seed_createsFourRecordsWithExpectedDefaults() {
-        assertThat(pageHeroRepository.count()).isEqualTo(4);
+    void seed_createsFiveRecordsWithExpectedDefaults() {
+        assertThat(pageHeroRepository.count()).isEqualTo(5);
+
+        PageHero home = pageHeroRepository.findByPageKey(PageKey.HOME).orElseThrow();
+        assertThat(home.getSubtitle()).isEqualTo("Çocuk ve Ergen Klinik Psikoloğu");
+        assertThat(home.getTitle()).isEqualTo("Tuğçe Tekin");
+        assertThat(home.getJobTitle()).isEqualTo("Klinik Psikolog");
+        assertThat(home.getDescription()).isEqualTo("Çocuğunuzun iç dünyasını anlamak, birlikte büyümek ve iyileşmek için buradayım. Güvenli, sıcak ve destekleyici bir ortamda yanınızdayım.");
 
         PageHero about = pageHeroRepository.findByPageKey(PageKey.ABOUT).orElseThrow();
         assertThat(about.getSubtitle()).isEqualTo("Hakkımda");
         assertThat(about.getTitle()).isEqualTo("Klinik Psikolog Tuğçe Tekin");
+        assertThat(about.getJobTitle()).isNull();
 
         PageHero specializations = pageHeroRepository.findByPageKey(PageKey.SPECIALIZATIONS).orElseThrow();
         assertThat(specializations.getSubtitle()).isEqualTo("Uzmanlık Alanları");
@@ -41,7 +48,7 @@ class PageHeroSeedTest {
 
         dataInitializer.run();
 
-        assertThat(pageHeroRepository.count()).isEqualTo(4);
+        assertThat(pageHeroRepository.count()).isEqualTo(5);
         assertThat(pageHeroRepository.findByPageKey(PageKey.POSTS).orElseThrow().getTitle())
                 .isEqualTo("Admin tarafından düzenlendi");
 

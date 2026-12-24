@@ -23,6 +23,10 @@ public class PageHero {
     @Column(nullable = false, length = 120)
     private String title;
 
+    // Only shown on the home hero, null for the other pages
+    @Column(length = 60)
+    private String jobTitle;
+
     @Column(length = 400)
     private String description;
 
@@ -44,10 +48,11 @@ public class PageHero {
 
     public PageHero() {}
 
-    public PageHero(PageKey pageKey, String subtitle, String title, String description) {
+    public PageHero(PageKey pageKey, String subtitle, String title, String jobTitle, String description) {
         this.pageKey = pageKey;
         this.subtitle = subtitle;
         this.title = title;
+        this.jobTitle = jobTitle;
         this.description = description;
     }
 
@@ -58,6 +63,8 @@ public class PageHero {
     public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
+    public String getJobTitle() { return jobTitle; }
+    public void setJobTitle(String jobTitle) { this.jobTitle = jobTitle; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public LocalDateTime getCreatedAt() { return createdAt; }

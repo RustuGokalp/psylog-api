@@ -64,7 +64,14 @@ class PageHeroControllerTest {
 
     private PageHeroResponse sampleResponse(Long id, PageKey pageKey) {
         return new PageHeroResponse(
-                id, pageKey, "Hakkımda", "Klinik Psikolog Tuğçe Tekin", "Kısa bir açıklama.",
+                id, pageKey, "Hakkımda", "Klinik Psikolog Tuğçe Tekin", null, "Kısa bir açıklama.",
+                LocalDateTime.of(2026, 8, 23, 10, 0),
+                LocalDateTime.of(2026, 8, 23, 10, 0));
+    }
+
+    private PageHeroResponse homeResponse() {
+        return new PageHeroResponse(
+                5L, PageKey.HOME, "Çocuk ve Ergen Klinik Psikoloğu", "Tuğçe Tekin", "Klinik Psikolog", "Kısa bir açıklama.",
                 LocalDateTime.of(2026, 8, 23, 10, 0),
                 LocalDateTime.of(2026, 8, 23, 10, 0));
     }
@@ -114,6 +121,17 @@ class PageHeroControllerTest {
                 .andExpect(jsonPath("$.pageKey").value("ABOUT"))
                 .andExpect(jsonPath("$.title").value("Klinik Psikolog Tuğçe Tekin"))
                 .andExpect(jsonPath("$.description").value("Kısa bir açıklama."));
+    }
+
+    @Test
+    void getByPageKey_home_returnsJobTitle() throws Exception {
+        when(pageHeroService.getByPageKey(PageKey.HOME)).thenReturn(homeResponse());
+
+        mockMvc.perform(get("/api/page-heroes/HOME"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pageKey").value("HOME"))
+                .andExpect(jsonPath("$.title").value("Tuğçe Tekin"))
+                .andExpect(jsonPath("$.jobTitle").value("Klinik Psikolog"));
     }
 
     @Test
@@ -269,6 +287,35 @@ class PageHeroControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void adminUpdate_withTooLongJobTitle_returns400() throws Exception {
+        PageHeroRequest req = validRequest();
+        req.setJobTitle("a".repeat(61));
+
+        mockMvc.perform(put("/api/admin/page-heroes/HOME")
+                        .cookie(new Cookie("token", adminToken()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void adminUpdate_withMaxLengthFields_returns200() throws Exception {
+        PageHeroRequest req = new PageHeroRequest();
+        req.setSubtitle("a".repeat(60));
+        req.setTitle("a".repeat(120));
+        req.setJobTitle("a".repeat(60));
+        req.setDescription("a".repeat(400));
+        when(pageHeroService.update(eq(PageKey.HOME), any())).thenReturn(homeResponse());
+
+        mockMvc.perform(put("/api/admin/page-heroes/HOME")
+                        .cookie(new Cookie("token", adminToken()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pageKey").value("HOME"));
     }
 
     @Test
